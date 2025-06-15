@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* background-color: #f5f5f5; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.studentHomePageContainer {
+  display: flex;
+  min-height: 100vh;
+  /* background-color: #f9fafb; */
+  width: 100%;
+}
+
+
+
+/* Main content area */
+.main-content {
+  margin-left: 280px;
+  padding-top: 35px;
+  min-height: calc(100vh - 70px);
+  background-color: orange;
+  transition: all 0.3s ease;
+  overflow-x: hidden;
+  width: 1000px;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .studentHomePageContainer {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
