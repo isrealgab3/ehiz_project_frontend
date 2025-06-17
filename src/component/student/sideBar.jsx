@@ -27,10 +27,10 @@ export default function SideBar({
     { icon: Home, text: "Home", to: "/studentHome/home" },
     { icon: Users, text: "Friends", to: "/studentHome/friends" },
     { icon: Briefcase, text: "Jobs", to: "/studentHome/jobs" },
-    { icon: BookOpen, text: "Courses", to: "/studentHome/courses" },
-    { icon: MessageSquare, text: "Messages", to: "/studentHome/messages" },
-    { icon: GraduationCap, text: "Alumni", to: "/studentHome/alumni" },
-    { icon: Calendar, text: "Events", to: "/studentHome/events" },
+    // { icon: BookOpen, text: "Courses", to: "/studentHome/courses" },
+    // { icon: MessageSquare, text: "Messages", to: "/studentHome/messages" },
+    // { icon: GraduationCap, text: "Alumni", to: "/studentHome/alumni" },
+    // { icon: Calendar, text: "Events", to: "/studentHome/events" },
   ];
   const navigate = useNavigate();
 

@@ -138,3 +138,31 @@ export async function searchUsersByName(name) {
     return error.response?.data || { success: false, error: "Failed to search users." };
   }
 }
+
+// ✅ Get profile data (user info + post count)
+export async function getProfileData(userId) {
+  try {
+    const response = await axios.post(
+      `${backendLocation}/profile/getProfileData`,
+      { userId },
+      { withCredentials: true }
+    );
+    return response.data;
+  } catch (error) {
+    return error.response?.data || { success: false, error: "Failed to get profile data." };
+  }
+}
+
+// ✅ Update profile data
+export async function updateProfileData(profileData) {
+  try {
+    const response = await axios.post(
+      `${backendLocation}/profile/updateProfile`,
+      profileData,
+      { withCredentials: true }
+    );
+    return response.data;
+  } catch (error) {
+    return error.response?.data || { success: false, error: "Failed to update profile." };
+  }
+}

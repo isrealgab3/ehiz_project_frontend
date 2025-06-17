@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { Menu, Search, Bell, User, Settings, LogOut } from "lucide-react";
 import "../../css/student/navbar.css";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../userContext";
 
 export default function NavBar({ onToggleSidebar }) {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const navigate = useNavigate();
+  const {user,setUser}  = useUser()
 
   const toggleProfileMenu = () => {
     setShowProfileMenu(!showProfileMenu);
@@ -59,7 +61,7 @@ export default function NavBar({ onToggleSidebar }) {
             {showProfileMenu && (
               <div className="profile-dropdown">
                 <div onClick={(()=>{
-                  navigate("/studentHome/profile");
+                  navigate(`/studentHome/profile/${user.id}`);
                   setShowProfileMenu(false);
                 })} href="#" className="dropdown-item">
                   <User size={16} />

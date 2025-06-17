@@ -1,14 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { Search, User, MapPin, Briefcase, GraduationCap } from 'lucide-react';
+import {
+  Search,
+  User,
+  Briefcase,
+  GraduationCap,
+  BadgeCheck,
+} from 'lucide-react';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "../../css/friend.css";
 import { getRandomUsers, searchUsersByName } from '../../../backendOperation';
+import { useNavigate } from 'react-router-dom';
 
 export default function Friends() {
   const [users, setUsers] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchRandomUsers();
@@ -18,7 +26,7 @@ export default function Friends() {
     setIsLoading(true);
     try {
       const response = await getRandomUsers();
-      setUsers(response.users || []);
+      setUsers(response?.users || []);
     } catch (error) {
       console.error("Error fetching random users:", error);
       toast.error("Failed to fetch alumni.");
@@ -36,7 +44,7 @@ export default function Friends() {
     setIsLoading(true);
     try {
       const response = await searchUsersByName(searchQuery);
-      setUsers(response.users || []);
+      setUsers(response?.users || []);
     } catch (error) {
       console.error("Search failed:", error);
       toast.error("Failed to search alumni.");
@@ -52,7 +60,7 @@ export default function Friends() {
   };
 
   const handleUserClick = (userId) => {
-    window.location.href = `/profile/${userId}`;
+    navigate(`/studentHome/profile/${userId}`);
   };
 
   return (
@@ -68,7 +76,7 @@ export default function Friends() {
             <Search className="search-icon" size={20} />
             <input
               type="text"
-              placeholder="Search by name, company, department..."
+              placeholder="Search by name, department, or skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -99,38 +107,37 @@ export default function Friends() {
           <div className="users-grid">
             {users.map((user) => (
               <div
-                key={user._id}
+                key={user?._id}
                 className="user-card"
-                onClick={() => handleUserClick(user._id)}
+                onClick={() => handleUserClick(user?._id)}
               >
                 <div className="user-card-header">
                   <div className="user-avatar-container">
                     <div className="user-avatar">👤</div>
-                    {/* You can use user.online if you add it later */}
                   </div>
                   <div className="user-basic-info">
-                    <h3 className="user-name">{user.name}</h3>
-                    <p className="user-title">{user.currentJob || "Alumni"}</p>
+                    <h3 className="user-name">{user?.name || "Unnamed"}</h3>
+                    <p className="user-title">{user?.currentJob || "Alumni"}</p>
                   </div>
                 </div>
 
                 <div className="user-details">
                   <div className="user-detail-item">
                     <Briefcase size={16} />
-                    <span>{user.currentJob || "N/A"}</span>
-                  </div>
-                  <div className="user-detail-item">
-                    <MapPin size={16} />
-                    <span>{user.location || "N/A"}</span>
+                    <span>{user?.currentJob || "N/A"}</span>
                   </div>
                   <div className="user-detail-item">
                     <GraduationCap size={16} />
-                    <span>{user.department || "N/A"}</span>
+                    <span>{user?.department || "N/A"}</span>
                   </div>
-                </div>
-
-                <div className="user-bio">
-                  <p>{user.bio || "No bio available."}</p>
+                  <div className="user-detail-item">
+                    <BadgeCheck size={16} />
+                    <span>
+                      {Array.isArray(user?.skills) && user.skills.length > 0
+                        ? user.skills.slice(0, 3).join(", ")
+                        : "No skills listed"}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="user-card-footer">
@@ -146,10 +153,7 @@ export default function Friends() {
             <User size={48} />
             <h3>No alumni found</h3>
             <p>Try adjusting your search terms or browse all alumni</p>
-            <button
-              onClick={fetchRandomUsers}
-              className="reset-search-btn"
-            >
+            <button onClick={fetchRandomUsers} className="reset-search-btn">
               Show All Alumni
             </button>
           </div>

@@ -30,7 +30,8 @@ const router = createBrowserRouter([
       { path: "home", element: <StudentHome /> },
       { path: "createPost", element: <CreatePost /> },
       { path: "friends", element: <Friends /> },
-       { path: "profile", element: <Profile /> },
+           { path: "profile/:userId", element: <Profile /> }
+
     ]
   },
 ]);
