@@ -1,28 +1,42 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
-  MapPin, Briefcase, GraduationCap, Calendar, Mail, Phone,
-  Edit3, Camera, Plus, X, Save, Building
-} from 'lucide-react';
-import '../../css/student/profile.css';
-import { useParams } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import { useUser } from '../userContext';
-import { getProfileData, updateProfileData } from '../../../backendOperation';
+  MapPin,
+  Briefcase,
+  GraduationCap,
+  Calendar,
+  Mail,
+  Phone,
+  Edit3,
+  Camera,
+  Plus,
+  X,
+  Save,
+  Building,
+} from "lucide-react";
+import "../../css/student/profile.css";
+import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
+import { useUser } from "../userContext";
+import {
+  backendLocation,
+  getProfileData,
+  updateProfileData,
+} from "../../../backendOperation";
 
 export default function Profile() {
   const { userId } = useParams();
   const { user } = useUser();
+  console.log(`user is `, user);
 
   const [myProfile, setMyProfile] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [profileData, setProfileData] = useState({});
   const [editData, setEditData] = useState({});
-  const [newSkill, setNewSkill] = useState('');
+  const [newSkill, setNewSkill] = useState("");
 
-
-  useEffect(()=>{
-    console.log(profileData)
-  },[profileData])
+  useEffect(() => {
+    console.log(profileData);
+  }, [profileData]);
 
   useEffect(() => {
     if (userId === user?.id) {
@@ -38,12 +52,12 @@ export default function Profile() {
   async function fetchUserProfile() {
     try {
       const response = await getProfileData(userId);
-      console.log(response)
+      console.log(response);
       if (response) {
         const joinedDate = response.createdAt || new Date().toISOString();
         const profile = {
           ...response?.user,
-          postCount:response?.postCount,
+          postCount: response?.postCount,
           bio: response?.user.bio || "No bio yet.",
           skills: response?.user.skills || [],
           postsCount: response?.user.postsCount || 0,
@@ -72,13 +86,13 @@ export default function Profile() {
         userId: user?.id,
         bio: editData.bio,
         skills: editData.skills,
-        currentJob: editData.title || '',
-        company: editData.company || '',
-        location: editData.location || '',
-        school: editData.school || '',
-        department: editData.department || '',
-        graduationYear: editData.graduationYear || '',
-        phone: editData.phone || '',
+        currentJob: editData.currentJob || "",
+        company: editData.company || "",
+        location: editData.location || "",
+        school: editData.school || "",
+        department: editData.department || "",
+        graduationYear: editData.graduationYear || "",
+        phone: editData.phone || "",
       };
 
       const res = await updateProfileData(payload);
@@ -101,51 +115,62 @@ export default function Profile() {
   };
 
   const handleInputChange = (field, value) => {
-    setEditData(prev => ({ ...prev, [field]: value }));
+    setEditData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleAddSkill = () => {
     if (newSkill.trim() && !editData.skills?.includes(newSkill.trim())) {
-      setEditData(prev => ({
+      setEditData((prev) => ({
         ...prev,
         skills: [...(prev.skills || []), newSkill.trim()],
       }));
-      setNewSkill('');
+      setNewSkill("");
     }
   };
 
   const handleRemoveSkill = (skillToRemove) => {
-    setEditData(prev => ({
+    setEditData((prev) => ({
       ...prev,
-      skills: prev.skills?.filter(skill => skill !== skillToRemove),
+      skills: prev.skills?.filter((skill) => skill !== skillToRemove),
     }));
   };
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      console.log('Uploading image:', file);
+      console.log("Uploading image:", file);
     }
   };
 
   return (
-    <div className="profile-container" style={{ paddingLeft: 20 }}>
+    <div className="profile-container" style={{ paddingLeft: 0 }}>
       <div className="profile-header">
         <div className="profile-cover">
           <div className="profile-avatar-section">
             <div className="profile-avatar-container">
-              <div className="profile-avatar">{profileData?.avatar || "👤"}</div>
-              {myProfile && (
+              <div
+                className="profile-avatar"
+                style={{
+                  backgroundImage: `url(${backendLocation}/uploads/profile/${profileData?.profileImage})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundPosition: "center",
+                  borderRadius: "50%",
+                }}
+              >
+                {/* {profileData?.avatar || "👤"} */}
+              </div>
+              {/* {myProfile && (
                 <label className="avatar-upload-btn">
                   <Camera size={16} />
                   <input type="file" accept="image/*" onChange={handleImageUpload} hidden />
                 </label>
-              )}
+              )} */}
             </div>
 
             <div className="profile-basic-info">
               <h1 className="profile-name">{profileData?.name}</h1>
-              <p className="profile-title">{profileData?.title}</p>
+              <p className="profile-title">{profileData?.currentJob}</p>
               <div className="profile-meta">
                 <span className="profile-meta-item">
                   <Building size={16} /> {profileData?.company}
@@ -159,7 +184,10 @@ export default function Profile() {
             {myProfile && (
               <div className="profile-actions">
                 {!isEditing ? (
-                  <button className="edit-profile-btn" onClick={handleEditToggle}>
+                  <button
+                    className="edit-profile-btn"
+                    onClick={handleEditToggle}
+                  >
                     <Edit3 size={16} /> Edit Profile
                   </button>
                 ) : (
@@ -185,8 +213,8 @@ export default function Profile() {
             {myProfile && isEditing ? (
               <textarea
                 className="bio-input"
-                value={editData.bio || ''}
-                onChange={(e) => handleInputChange('bio', e.target.value)}
+                value={editData.bio || ""}
+                onChange={(e) => handleInputChange("bio", e.target.value)}
                 placeholder="Tell us about yourself..."
               />
             ) : (
@@ -197,16 +225,21 @@ export default function Profile() {
           <div className="profile-section">
             <h2 className="section-title">Skills</h2>
             <div className="skills-container">
-              {(isEditing ? editData.skills : profileData.skills)?.map((skill, index) => (
-                <div key={index} className="skill-tag">
-                  <span>{skill}</span>
-                  {myProfile && isEditing && (
-                    <div className="remove-skill-btn" onClick={() => handleRemoveSkill(skill)}>
-                      <X size={12} />
-                    </div>
-                  )}
-                </div>
-              ))}
+              {(isEditing ? editData.skills : profileData.skills)?.map(
+                (skill, index) => (
+                  <div key={index} className="skill-tag">
+                    <span>{skill}</span>
+                    {myProfile && isEditing && (
+                      <div
+                        className="remove-skill-btn"
+                        onClick={() => handleRemoveSkill(skill)}
+                      >
+                        <X size={12} />
+                      </div>
+                    )}
+                  </div>
+                )
+              )}
               {myProfile && isEditing && (
                 <div className="add-skill-container">
                   <input
@@ -215,7 +248,7 @@ export default function Profile() {
                     placeholder="Add a skill"
                     value={newSkill}
                     onChange={(e) => setNewSkill(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleAddSkill()}
+                    onKeyPress={(e) => e.key === "Enter" && handleAddSkill()}
                   />
                   <div className="add-skill-btn" onClick={handleAddSkill}>
                     <Plus size={16} />
@@ -230,19 +263,19 @@ export default function Profile() {
               <h2 className="section-title">Edit Information</h2>
               <div className="edit-form">
                 {[
-                  ['title', 'Current Position'],
-                  ['company', 'Company'],
-                  ['location', 'Location'],
-                  ['school', 'School'],
-                  ['department', 'Department'],
-                  ['graduationYear', 'Graduation Year'],
-                  ['phone', 'Phone Number'],
+                  ["currentJob", "Current Position"],
+                  ["company", "Company"],
+                  ["location", "Location"],
+                  ["school", "School"],
+                  ["department", "Department"],
+                  ["graduationYear", "Graduation Year"],
+                  ["phone", "Phone Number"],
                 ].map(([field, label]) => (
                   <div key={field} className="form-group">
                     <label>{label}</label>
                     <input
-                      type={field === 'phone' ? 'tel' : 'text'}
-                      value={editData?.[field] || ''}
+                      type={field === "phone" ? "tel" : "text"}
+                      value={editData?.[field] || ""}
                       onChange={(e) => handleInputChange(field, e.target.value)}
                       placeholder={label}
                     />
@@ -260,7 +293,9 @@ export default function Profile() {
               <span className="stat-label">Posts</span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">{profileData?.connectionsCount || 0}</span>
+              <span className="stat-number">
+                {profileData?.connectionsCount || 0}
+              </span>
               <span className="stat-label">Connections</span>
             </div>
           </div>
@@ -273,7 +308,8 @@ export default function Profile() {
                 <div className="info-content">
                   <span className="info-label">Education</span>
                   <span className="info-value">
-                    {profileData?.school} • {profileData?.department} • Class of {profileData?.graduationYear}
+                    {profileData?.school} • {profileData?.department} • Class of{" "}
+                    {profileData?.graduationYear}
                   </span>
                 </div>
               </div>
@@ -282,7 +318,7 @@ export default function Profile() {
                 <div className="info-content">
                   <span className="info-label">Current Role</span>
                   <span className="info-value">
-                    {profileData?.title} at {profileData?.company}
+                    {profileData?.currentJob} at {profileData?.company}
                   </span>
                 </div>
               </div>
@@ -298,9 +334,13 @@ export default function Profile() {
                 <div className="info-content">
                   <span className="info-label">Joined</span>
                   <span className="info-value">
-                    {new Date(profileData?.joinedDate || "").toLocaleDateString('en-US', {
-                      year: 'numeric', month: 'long'
-                    })}
+                    {new Date(profileData?.joinedDate || "").toLocaleDateString(
+                      "en-US",
+                      {
+                        year: "numeric",
+                        month: "long",
+                      }
+                    )}
                   </span>
                 </div>
               </div>
@@ -317,7 +357,9 @@ export default function Profile() {
                     <Phone size={18} />
                     <div className="info-content">
                       <span className="info-label">Phone</span>
-                      <span className="info-value">{profileData?.phone || "N/A"}</span>
+                      <span className="info-value">
+                        {profileData?.phone || "N/A"}
+                      </span>
                     </div>
                   </div>
                 </>

@@ -161,7 +161,7 @@
   gap: 12px;
 }
 
-.section-title {
+.side-bar-section-title {
   font-size: 14px;
   font-weight: 600;
   color: #374151;
@@ -255,3 +255,4 @@
 .sidebar::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+

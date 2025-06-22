@@ -184,12 +184,17 @@ export default function StudentHome() {
     );
   };
 
+  useEffect(()=>{
+    console.log(posts)
+  },[posts])
+
   return (
     <div className="student-home">
       <div className="layout-container">
         <div className="posts-container">
           <div className="posts-feed">
             {posts.map((post,index) => (
+
               <div
                 key={post._id}
                 className={`post-card ${
@@ -199,9 +204,21 @@ export default function StudentHome() {
               >
                 <div className="post-header">
                   <div className="post-user-info">
-                    <div className="post-avatar">
-                      {post.author?.avatar || "👤"}
-                    </div>
+                   <div
+  className="post-avatar"
+  style={{
+    backgroundImage: `url("${backendLocation}/uploads/profile/${post?.author?.profileImage}")`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    width: "40px",
+    height: "40px",
+    borderRadius: "50%",
+  }}
+>
+  {/* optional fallback */}
+</div>
+
+
                     <div className="post-user-details">
                       <h4 className="post-username">{post.author?.name}</h4>
                       <p className="post-user-title">

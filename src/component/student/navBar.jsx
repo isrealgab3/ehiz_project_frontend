@@ -3,6 +3,8 @@ import { Menu, Search, Bell, User, Settings, LogOut } from "lucide-react";
 import "../../css/student/navbar.css";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../userContext";
+import { logUserOut } from "../../../backendOperation";
+import { toast } from "react-toastify";
 
 export default function NavBar({ onToggleSidebar }) {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -12,6 +14,21 @@ export default function NavBar({ onToggleSidebar }) {
   const toggleProfileMenu = () => {
     setShowProfileMenu(!showProfileMenu);
   };
+
+  async function removeUser() {
+    try {
+     const response = await logUserOut()
+     if (response.success) {
+        setUser(null); // Clear user context
+        navigate("/login"); // Redirect to login page
+      } else {
+        console.log(response)
+        toast.error("Logout failed:", response?.message || response?.error || response?.response?.data?.message || "Unknown error");
+      }
+    } catch (error) {
+      console.error("Error logging out:", error);
+    }
+  }
 
   return (
     <nav className="navbar">
@@ -45,11 +62,11 @@ export default function NavBar({ onToggleSidebar }) {
         {/* Right Section */}
         <div className="navbar-actions">
           {/* Notifications */}
-          <button className="notification-button">
+          {/* <button className="notification-button"> */}
             {/* <Bell size={30} /> */}
-            🔔
-            <span className="notification-badge">3</span>
-          </button>
+            {/* 🔔 */}
+            {/* <span className="notification-badge">3</span>
+          </button> */}
 
           {/* Profile Menu */}
           <div className="profile-menu-container">
@@ -67,12 +84,14 @@ export default function NavBar({ onToggleSidebar }) {
                   <User size={16} />
                   <span>View Profile</span>
                 </div>
-                <a href="#" className="dropdown-item">
+                {/* <a href="#" className="dropdown-item">
                   <Settings size={16} />
                   <span>Settings</span>
-                </a>
+                </a> */}
                 <div className="dropdown-divider"></div>
-                <a href="#" className="dropdown-item logout">
+                <a href="#" className="dropdown-item logout" onClick={(()=>{
+                  removeUser()
+                })}>
                   <LogOut size={16} />
                   <span>Logout</span>
                 </a>

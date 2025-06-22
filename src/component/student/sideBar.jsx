@@ -12,6 +12,8 @@ import {
   ChevronLeft,
   X,
   Expand,
+  Upload,
+  ImagePlus,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "../../css/student/sidebar.css";
@@ -81,7 +83,7 @@ export default function SideBar({
         {!isCollapsed && (
           <div className="sidebar-footer">
             <div className="quick-actions">
-              <h4 className="section-title">Quick Actions</h4>
+              <h4 className="side-bar-section-title">Quick Actions</h4>
               <div
                 onClick={() => {
                   navigate("/studentHome/createPost");
@@ -91,10 +93,15 @@ export default function SideBar({
                 <Edit size={16} />
                 <span>Create Post</span>
               </div>
-              <button className="quick-action-btn">
-                <Search size={16} />
-                <span>Find Jobs</span>
-              </button>
+              <div
+                onClick={() => {
+                  navigate("/studentHome/uploadImage");
+                }}
+                className="quick-action-btn"
+              >
+                <ImagePlus size={16} />
+                <span>Upload Image</span>
+              </div>
             </div>
           </div>
         )}

@@ -5,6 +5,7 @@ import { Outlet } from "react-router-dom";
 import { useUser } from "../userContext";
 import { getUserByCookie } from "../../../backendOperation";
 import { useNavigate } from "react-router-dom";
+import LoadingPage from "../../component/student/loadingPage"
 
 export default function StudentHomePage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -15,7 +16,9 @@ export default function StudentHomePage() {
   async function checkUserByCookie() {
     const response = await getUserByCookie();
     if (response.success) {
-      setUser(response.user);
+   
+       setUser(response.user);
+    
     } else {
       setUser({
         id: null,
@@ -49,6 +52,10 @@ export default function StudentHomePage() {
   };
 
   const sidebarWidth = isSidebarCollapsed ? 60 : 280;
+
+  if(!user){
+    return <LoadingPage/>
+  }
 
   return (
     <div

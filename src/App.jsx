@@ -8,11 +8,14 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import CreatePost from "./component/student/createPost.jsx";
 import Friends from "./component/student/friends.jsx";
 import Profile from "./component/student/profile.jsx";
+import ProfileImageUpload from "./component/student/uploadImage.jsx";
+import LandingPage from "./component/landingPage.jsx";
+import JobsPage from "./component/student/jobs.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <SignUp />,
+    element: <LandingPage />,
     errorElement: <NotFound />,
   },
   {
@@ -30,7 +33,9 @@ const router = createBrowserRouter([
       { path: "home", element: <StudentHome /> },
       { path: "createPost", element: <CreatePost /> },
       { path: "friends", element: <Friends /> },
-           { path: "profile/:userId", element: <Profile /> }
+           { path: "profile/:userId", element: <Profile /> },
+           { path: "uploadImage", element: <ProfileImageUpload /> },
+           { path: "jobs", element: <JobsPage /> }
 
     ]
   },

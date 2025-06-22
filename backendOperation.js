@@ -93,24 +93,42 @@ export async function getMoreFeed(requestBody) {
 // ✅ Like or unlike a post
 export async function likePost(requestBody) {
   try {
-    const response = await axios.post(`${backendLocation}/post/like`, requestBody, {
-      withCredentials: true,
-    });
+    const response = await axios.post(
+      `${backendLocation}/post/like`,
+      requestBody,
+      {
+        withCredentials: true,
+      }
+    );
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to like/unlike post." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to like/unlike post.",
+      }
+    );
   }
 }
 
 // ✅ Add a comment to a post
 export async function addComment(requestBody) {
   try {
-    const response = await axios.post(`${backendLocation}/post/addComment`, requestBody, {
-      withCredentials: true,
-    });
+    const response = await axios.post(
+      `${backendLocation}/post/addComment`,
+      requestBody,
+      {
+        withCredentials: true,
+      }
+    );
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to add comment." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to add comment.",
+      }
+    );
   }
 }
 
@@ -122,7 +140,12 @@ export async function getRandomUsers() {
     });
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to fetch random users." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to fetch random users.",
+      }
+    );
   }
 }
 
@@ -135,7 +158,12 @@ export async function searchUsersByName(name) {
     });
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to search users." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to search users.",
+      }
+    );
   }
 }
 
@@ -149,7 +177,12 @@ export async function getProfileData(userId) {
     );
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to get profile data." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to get profile data.",
+      }
+    );
   }
 }
 
@@ -163,6 +196,56 @@ export async function updateProfileData(profileData) {
     );
     return response.data;
   } catch (error) {
-    return error.response?.data || { success: false, error: "Failed to update profile." };
+    return (
+      error.response?.data || {
+        success: false,
+        error: "Failed to update profile.",
+      }
+    );
+  }
+}
+
+// ✅ Update profile image
+export async function updateProfileImage(userId, file) {
+  try {
+    const formData = new FormData();
+    formData.append("userId", userId);
+    formData.append("image", file); // field name must match multer: "image"
+
+    const response = await axios.post(
+      `${backendLocation}/user/updateProfileImage`,
+      formData,
+      {
+        withCredentials: true,
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    return (
+      error.response?.data || {
+        success: false,
+        message: "Failed to upload profile image",
+      }
+    );
+  }
+}
+
+export async function logUserOut() {
+  try {
+    const response = await axios.get(`${backendLocation}/user/logout`, {
+      withCredentials: true,
+    });
+    return response.data;
+  } catch (error) {
+    return (
+      error.response?.data || {
+        success: false,
+        message: "Failed to upload profile image",
+      }
+    );
   }
 }
